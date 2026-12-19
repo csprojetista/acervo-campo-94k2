@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acervo Técnico</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--co:#ff6f59;--bg:light-dark(#fff,#0f1715);--ink:light-dark(#10201c,#e8efe9);--mut:light-dark(#5b6b66,#9fb0aa);--card:light-dark(#f3f6f4,#18231f);--ln:light-dark(#d7e0dc,#2a3833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--g);color:#fff;padding:18px 16px 16px}
+.w{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(26px,6vw,40px)}
+header p{margin:4px 0 14px;color:var(--lime);font-size:14px}
+.q{display:flex;gap:8px}
+.q input{flex:1;height:48px;border-radius:10px;border:0;padding:0 14px;background:#fff;color:#10201c}
+.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.dims label{font-size:12px;color:var(--lime);display:grid;gap:2px}
+.dims input{height:44px;border-radius:10px;border:0;padding:0 10px;background:#fff;color:#10201c;width:100%}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+.chips button{flex:none;height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--lime);color:var(--g);border-color:var(--lime);font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:14px;color:var(--mut)}
+.bar button{background:none;border:0;color:var(--co);font-weight:600;cursor:pointer;min-height:44px}
+</style>
+<style>#lg{position:fixed;inset:0;z-index:99;background:var(--g);display:grid;place-items:center;padding:20px}#lg[hidden]{display:none}#lgf{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px;max-width:380px;width:100%;display:grid;gap:12px}#lgf h2{font-size:26px}#lgf input{height:48px;border-radius:10px;border:1px solid var(--ln);padding:0 12px;background:var(--card);color:var(--ink)}#lgf button{height:48px;border-radius:24px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}#lgm{min-height:1.4em;color:var(--co);font-size:14px;margin:0}</style>
+<div id="lg" hidden><form id="lgf"><h2>Acesso restrito</h2><p style="margin:0;color:var(--mut)">Digite a senha da equipe para continuar.</p><input id="lgp" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha"><button id="lgb" type="submit">Entrar</button><p id="lgm" role="status"></p></form></div>
+<header><div class="w">
+<h1>Projetos de andaime · M449</h1>
+<p>Toque num desenho para ver em tela cheia e baixar o PDF.</p>
+<div class="q"><input id="q" type="search" inputmode="search" placeholder="TAG (ex.: 300) ou palavra do desenho" autocomplete="off"></div>
+<div class="dims">
+<label>Largura (mm)<input id="L" inputmode="numeric" placeholder="ex. 1500"></label>
+<label>Comprimento (mm)<input id="C" inputmode="numeric" placeholder="ex. 2000"></label>
+<label>Altura (mm)<input id="A" inputmode="numeric" placeholder="ex. 5000"></label>
+</div>
+</div></header>
+<div class="bar w"><span id="count">Carregando projetos…</span><span><button id="ord" aria-label="Inverter ordem">Ordem: crescente ↑</button><button id="clr" hidden>Limpar filtros</button></span></div>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 16px 24px}
+.cd{background:var(--card);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid var(--ln);display:flex;flex-direction:column;text-align:left;padding:0;color:inherit}
+.cd img{width:100%;aspect-ratio:1/1.41;object-fit:cover;object-position:top;background:#fff;display:block}
+.cd .i{padding:8px 10px;display:grid;gap:2px}
+.cd b{font-size:17px}
+.cd small{color:var(--mut);font-size:13px;line-height:1.3}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;background:var(--lime);color:var(--g);font-weight:600;justify-self:start}
+.tag.c{background:#ffe2dc;color:#8a2a1a}
+.more{display:block;margin:0 auto 32px;height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+.empty{padding:32px 16px;text-align:center;color:var(--mut)}
+footer{border-top:1px solid var(--ln);padding:16px;font-size:13px;color:var(--mut)}
+</style>
+<main class="w"><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>Nenhum projeto encontrado. Tente tirar um filtro.</div><button class="more" id="more" hidden>Mostrar mais</button></main>
+<footer class="w">Medidas na ordem Largura × Comprimento × Altura (mm). A busca por medida procura primeiro na planilha de controle e depois nas cotas escritas no desenho (marcado “cota no desenho”). Antes de montar, confira a revisão e a ART no carimbo do PDF.</footer>
+<style>
+.ov{position:fixed;inset:0;background:#0b1210;z-index:9;display:flex;flex-direction:column;color:#fff}
+.ov[hidden]{display:none}
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--g)}
+.top h2{font-size:20px;flex:1}
+.ib{width:44px;height:44px;border-radius:22px;border:0;background:#ffffff22;color:#fff;font-size:22px;cursor:pointer;flex:none}
+.pic{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;touch-action:pan-x pan-y pinch-zoom}
+.pic{position:relative}
+.pic img,.pic canvas{margin:auto;max-width:100%;max-height:100%;background:#fff;cursor:zoom-in;display:block}
+.pic.z canvas{max-width:none;max-height:none;cursor:zoom-out}
+.pic canvas[hidden],.pic img[hidden]{display:none}
+#ld{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#000a;padding:4px 10px;border-radius:12px;font-size:13px}
+#ld[hidden]{display:none}
+.info{padding:10px 12px;background:#132420;font-size:14px;display:grid;gap:8px;max-height:40vh;overflow:auto}
+.info p{margin:0;color:#cfe0da}
+.dl{display:flex;flex-wrap:wrap;gap:8px}
+.dl a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:24px;background:var(--lime);color:var(--g);font-weight:600;text-decoration:none;flex:1 1 200px}
+.dl a.s{background:transparent;color:var(--lime);border:1px solid var(--lime)}
+.hint{font-size:12px;color:#9fb0aa}
+</style>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt">
+<div class="top"><button class="ib" id="x" aria-label="Fechar">×</button><h2 id="ovt"></h2><button class="ib" id="pv" aria-label="Anterior">‹</button><button class="ib" id="nx" aria-label="Próximo">›</button></div>
+<div class="pic" id="pic"><img id="ph" alt=""><canvas id="cv" hidden></canvas><span id="ld">Carregando desenho…</span></div>
+<div class="info"><p id="meta"></p><div class="dl" id="dl"></div><span class="hint">Toque no desenho para ampliar (toque de novo para voltar). Deslize para o lado ou use ‹ › para o próximo.</span></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let KEY=null;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const unb64=u=>btoa(String.fromCharCode(...u));
+async function dec(buf){const u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},KEY,u.slice(12))}
+async function getBuf(p){const r=await fetch(p+'.enc');if(!r.ok)throw new Error('http '+r.status);return dec(await r.arrayBuffer())}
+async function getJSON(p){return JSON.parse(new TextDecoder().decode(await getBuf(p)))}
+async function tryKey(raw,A){try{KEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',true,['decrypt']);const t=new TextDecoder().decode(await dec(b64(A.chk)));if(t==='OK')return true}catch(e){}KEY=null;return false}
+async function start(){
+  let A;try{A=await (await fetch('auth.json',{cache:'no-cache'})).json()}catch(e){$('lgm').textContent='Sem conexão. Verifique a internet e recarregue.';return}
+  try{const s=JSON.parse(localStorage.getItem('m449k')||'null');if(s&&s.s===A.salt&&await tryKey(b64(s.k),A)){$('lg').hidden=true;boot();return}}catch(e){}
+  $('lg').hidden=false;
+  $('lgf').onsubmit=async ev=>{ev.preventDefault();const pw=$('lgp').value;if(!pw)return;$('lgb').disabled=true;$('lgm').textContent='Verificando…';
+    try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+      const raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(A.salt),iterations:A.it},km,256));
+      if(await tryKey(raw,A)){try{localStorage.setItem('m449k',JSON.stringify({s:A.salt,k:unb64(raw)}))}catch(e){}$('lg').hidden=true;boot()}
+      else $('lgm').textContent='Senha incorreta.'}catch(e){$('lgm').textContent='Não foi possível verificar a senha neste navegador.'}
+    $('lgb').disabled=false};
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+let D=[],res=[],shown=0,cur=-1,tipo='',asc=true;
+const PAGE=60;
+const tipos=p=>{const t=[];if(p.tipo)t.push(p.tipo);for(const a of p.tipoAuto)if(!t.some(x=>fold(x).includes(fold(a))))t.push(a);return t};
+const vals=v=>v==null?[]:String(v).split('@').map(x=>parseInt(x)).filter(n=>!isNaN(n));
+const dimTxt=p=>p.L||p.C||p.A?[p.L,p.C,p.A].map(x=>x??'?').join(' × '):'';
+const kb=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.round(n/1e3)+' kB';
+function match(p,q,dims){
+  let score=0;
+  if(q){
+    const qq=fold(q).trim(),dig=qq.replace(/\D/g,'');
+    if(/^\d{1,3}$/.test(qq)){ if(p.c===qq.padStart(3,'0')) score+=100; else if(p.c.includes(qq)) score+=20; else return -1 }
+    else if(dig&&fold(p.id).includes(qq)) score+=100;
+    else {const hay=fold(p.id+' '+tipos(p).join(' ')+' '+(p.obs||'')+' '+p.txt+' '+p.files.map(f=>f.n).join(' '));
+      if(!qq.split(/\s+/).every(w=>hay.includes(w)))return -1; score+=10}
+  }
+  p._how=[];
+  for(const [k,v] of dims){
+    if(vals(p[k]).includes(v)){score+=10;p._how.push('plan')}
+    else if(p.nums.includes(v)){score+=1;p._how.push('cota')}
+    else return -1;
+  }
+  if(tipo && !tipos(p).some(t=>fold(t)===fold(tipo)))return -1;
+  return score;
+}
+function run(){
+  const q=$('q').value, dims=[['L',$('L').value],['C',$('C').value],['A',$('A').value]].map(([k,v])=>[k,parseInt(String(v).replace(/\D/g,''))]).filter(x=>!isNaN(x[1]));
+  res=D.map(p=>[match(p,q,dims),p]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]||(asc?1:-1)*a[1].c.localeCompare(b[1].c)).map(x=>x[1]);
+  const any=q||dims.length||tipo;
+  $('count').textContent=any?`${res.length} de ${D.length} projetos`:`${D.length} projetos`;
+  $('clr').hidden=!any;$('ord').textContent=asc?'Ordem: crescente ↑':'Ordem: decrescente ↓';$('empty').hidden=res.length>0;
+  shown=0;$('grid').innerHTML='';more();
+  try{localStorage.setItem('m449f',JSON.stringify({q,L:$('L').value,C:$('C').value,A:$('A').value,tipo,asc}))}catch(e){}
+}
+function card(p,i){
+  const how=p._how&&p._how.length?(p._how.includes('cota')?'<span class="tag c">cota no desenho</span>':'<span class="tag">medida da planilha</span>'):'';
+  const t=tipos(p)[0]||'';
+  return `<button class="cd" data-i="${i}"><img data-c="${esc(p.c)}" data-s="${p.ts}" alt="Desenho ${esc(p.id)}"><span class="i"><b>${esc(p.c)}</b><small>${esc(t)}${t&&dimTxt(p)?' · ':''}${esc(dimTxt(p))}</small>${p.carga?`<small>Cap. ${esc(p.carga)} kgf</small>`:''}${how}</span></button>`;
+}
+function more(){
+  const end=Math.min(res.length,shown+PAGE);
+  $('grid').insertAdjacentHTML('beforeend',res.slice(shown,end).map((p,j)=>card(p,shown+j)).join(''));
+  thumbs();
+  shown=end;$('more').hidden=shown>=res.length;
+  $('more').textContent=`Mostrar mais (${res.length-shown})`;
+}
+const TS={};
+function shard(k){return TS[k]||(TS[k]=getJSON('ts/'+k+'.json').catch(()=>{delete TS[k];return {}}))}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const im=e.target;io.unobserve(im);shard(im.dataset.s).then(m=>{if(m[im.dataset.c])im.src=m[im.dataset.c]})}},{rootMargin:'400px'});
+function thumbs(){for(const im of $('grid').querySelectorAll('img[data-c]:not([src])'))io.observe(im)}
+function open(i){
+  cur=i;const p=res[i];$('ov').hidden=false;$('pic').classList.remove('z');zoom=1;
+  $('ph').hidden=false;$('cv').hidden=true;$('ph').removeAttribute('src');$('ph').alt='Desenho '+p.id;
+  shard(p.ts).then(m=>{if(cur===i&&m[p.c])$('ph').src=m[p.c]});
+  render(i);
+  $('ovt').textContent=p.id;
+  const m=[tipos(p).join(', '),dimTxt(p)&&('L×C×A: '+dimTxt(p)+' mm'),p.carga&&('Capacidade: '+p.carga+' kgf'),p.np!=null&&('Plataformas: '+p.np),p.pg>1&&(p.pg+' folhas no PDF'),p.local].filter(Boolean);
+  $('meta').textContent=m.join(' · ')||'Dados ainda não cadastrados na planilha.';
+  const link=location.href.split('#')[0]+'#p'+p.c;
+  const wa='https://wa.me/?text='+encodeURIComponent('Projeto de andaime '+p.id+(dimTxt(p)?' ('+dimTxt(p)+' mm)':'')+' - M449\n'+link);
+  $('dl').innerHTML=p.files.map((f,k)=>`<a class="${k?'s':''}" href="#" data-f="${k}">${k?'PDF extra':'Baixar PDF'} · ${esc(kb(f.s))}</a>`).join('');
+  pre(p);
+  $('dl').insertAdjacentHTML('beforeend',`<a class="s wa" href="${wa}" target="_blank" rel="noopener" data-wa="1">Enviar PDF no WhatsApp</a>`);
+  if(!location.hash||location.hash!=='#p'+p.c)history.replaceState(null,'','#p'+p.c);
+}
+function close(){$('ov').hidden=true;cur=-1;tok++;history.replaceState(null,'',location.pathname+location.search)}
+function step(d){if(cur<0)return;const n=cur+d;if(n>=0&&n<res.length){if(n>=shown)more();open(n)}}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.cd');if(b)open(+b.dataset.i)});
+$('more').onclick=more;$('x').onclick=close;$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+let zoom=1,pdoc=null,pdfP=null,tok=0;
+function lib(){return pdfP||(pdfP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=()=>{const W='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';try{pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([`importScripts("${W}")`],{type:'text/javascript'}))}catch(e){pdfjsLib.GlobalWorkerOptions.workerSrc=W}ok(pdfjsLib)};sc.onerror=()=>{pdfP=null;no()};document.head.appendChild(sc)}))}
+async function render(i){
+  const my=++tok,p=res[i];$('ld').hidden=false;$('ld').textContent='Carregando desenho…';
+  try{
+    const L=await lib();if(my!==tok)return;
+    if(!pdoc||pdoc._c!==p.c){pdoc=await L.getDocument({data:new Uint8Array(await getBuf(p.files[0].u)),standardFontDataUrl:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/'}).promise;pdoc._c=p.c}
+    if(my!==tok)return;
+    const pg=await pdoc.getPage(1),box=$('pic'),v1=pg.getViewport({scale:1});
+    const fit=Math.min(box.clientWidth/v1.width,box.clientHeight/v1.height);
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    let sc=fit*zoom*dpr;const maxPx=12e6;if(v1.width*v1.height*sc*sc>maxPx)sc=Math.sqrt(maxPx/(v1.width*v1.height));
+    const vp=pg.getViewport({scale:sc}),cv=document.createElement('canvas');
+    cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);
+    cv.style.width=Math.floor(v1.width*fit*zoom)+'px';cv.style.height=Math.floor(v1.height*fit*zoom)+'px';
+    await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    if(my!==tok)return;
+    cv.id='cv';$('cv').replaceWith(cv);cv.onclick=tz;$('ph').hidden=true;$('ld').hidden=true;
+    if(p.pg>1){$('ld').hidden=false;$('ld').textContent='Folha 1 de '+p.pg+' — veja todas no PDF'}
+  }catch(e){if(my===tok){$('ld').hidden=false;$('ld').textContent='Sem conexão para carregar o desenho completo'}}
+}
+function tz(e){const pic=$('pic'),r=pic.getBoundingClientRect(),fx=(e.clientX-r.left+pic.scrollLeft)/pic.scrollWidth,fy=(e.clientY-r.top+pic.scrollTop)/pic.scrollHeight;
+  zoom=zoom===1?3:1;pic.classList.toggle('z',zoom>1);render(cur).then(()=>{if(zoom>1){pic.scrollLeft=fx*pic.scrollWidth-pic.clientWidth/2;pic.scrollTop=fy*pic.scrollHeight-pic.clientHeight/2}})}
+$('ph').onclick=e=>{};
+let sx=null;$('pic').addEventListener('touchstart',e=>{sx=e.touches.length===1&&!$('pic').classList.contains('z')?e.touches[0].clientX:null},{passive:true});
+$('pic').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)step(dx<0?1:-1);sx=null});
+document.addEventListener('keydown',e=>{if($('ov').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let dl=null;
+const PF={};
+function pre(p){const f=p.files[0];if(!PF[p.c])PF[p.c]=getBuf(f.u).then(b=>new File([b],f.n,{type:'application/pdf'})).catch(()=>{delete PF[p.c];return null});return PF[p.c]}
+$('dl').addEventListener('click',async e=>{
+  const w=e.target.closest('a[data-wa]');
+  if(w){const p=res[cur];
+    try{
+      const file=await pre(p);
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){e.preventDefault();
+        try{await navigator.share({files:[file],title:p.id,text:'Projeto de andaime '+p.id+' - M449'})}catch(err){if(err&&err.name!=='AbortError'){window.open(w.href,'_blank','noopener')}}
+        return}
+    }catch(err){}
+    return}
+  const a=e.target.closest('a[data-f]');if(!a)return;e.preventDefault();
+  const f=res[cur].files[+a.dataset.f],t0=a.textContent;a.textContent='Preparando PDF…';
+  try{const b=await getBuf(f.u),url=URL.createObjectURL(new Blob([b],{type:'application/pdf'})),x=document.createElement('a');x.href=url;x.download=f.n;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(err){a.textContent='Falha ao abrir; tente de novo';return}
+  a.textContent=t0
+});
+let tm;for(const id of ['q','L','C','A'])$(id).addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,180)});
+$('ord').onclick=()=>{asc=!asc;run()};
+$('clr').onclick=()=>{for(const id of ['q','L','C','A'])$(id).value='';tipo='';chips();run()};
+function chips(){
+  if(!$('chips'))return;
+  const c={};for(const p of D)for(const t of tipos(p))c[t]=(c[t]||0)+1;
+  const ts=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  $('chips').innerHTML=[['',D.length],...ts].map(([t,n])=>`<button aria-pressed="${t===tipo}" data-t="${esc(t)}">${t?esc(t)+' ('+n+')':'Todos'}</button>`).join('');
+}
+$('chips')&&$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.t;chips();run()});
+const boot=()=>getJSON('data.json').then(d=>{
+  D=d;
+  try{const s=JSON.parse(localStorage.getItem('m449f')||'null');if(s){$('q').value=s.q||'';$('L').value=s.L||'';$('C').value=s.C||'';$('A').value=s.A||'';tipo='';asc=s.asc!==false;if(/^#p\d+$/.test(location.hash)){$('q').value=$('L').value=$('C').value=$('A').value=''}}}catch(e){}
+  chips();run();
+  const h=location.hash.match(/^#p(\d+)$/);if(h){const i=res.findIndex(p=>p.c===h[1]);if(i>=0){while(i>=shown)more();open(i)}}
+}).catch(()=>{$('count').textContent='Não foi possível carregar a lista. Verifique a internet e recarregue.'});
+start();
+}
+</script>
+</body>
+</html>
